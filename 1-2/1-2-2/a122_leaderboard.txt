@@ -1,4 +1,4 @@
-Johnny,1000
+Johnny, 26
 Emett,25
 Mustafa,24
 JamesD,23
