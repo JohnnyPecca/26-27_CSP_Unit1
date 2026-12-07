@@ -2,9 +2,9 @@
 # The leaderboard module to be used in Activity 1.2.2
 
 # set the levels of scoring
-bronze_score = 15
-silver_score = 20
-gold_score = 25
+bronze_score = 20
+silver_score = 25
+gold_score = 30
 
 
 # return names in the leaderboard file
@@ -76,9 +76,14 @@ def update_leaderboard(file_name, leader_names, leader_scores, player_name, play
     # TODO 10: insert new player and score
     leader_names.insert(index, player_name)
     leader_scores.insert(index, player_score)
+
     # TODO 11: keep both lists at 5 elements only (top 5 players)
-    leader_names.pop()
-    leader_scores.pop()
+
+    # I used a while loop to keep this loop going forever, and did it to both things
+    while len(leader_names) > 5:
+        leader_names.pop()
+    while len(leader_scores) > 5:
+        leader_scores.pop()
     # TODO 12: store the latest leaderboard back in the file
     leaderboard_file = open(file_name, "w")
 
