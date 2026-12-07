@@ -126,14 +126,14 @@ def draw_leaderboard(high_scorer, leader_names, leader_scores, turtle_object, pl
     turtle_object.pendown()
 
     # TODO 15: Display a gold/silver/bronze message if player earned a gold/silver/or bronze medal; display nothing if no medal
-    global gold_medal
-    global silver_medal
-    global bronze_medal
-    if (player_score >= gold_medal):
+    global gold_score
+    global silver_score
+    global bronze_score
+    if (player_score >= gold_score):
         turtle_object.write("You earned a gold medal!", font=font_setup)
-    elif (player_score >= silver_medal):
+    elif (player_score >= silver_score):
         turtle_object.write("You earned a silver medal!", font=font_setup)
-    elif (player_score >= bronze_medal):
+    elif (player_score >= bronze_score):
         turtle_object.write("You earned a bronze medal!", font=font_setup)
     else:
         turtle_object.write("You Suck!", font=font_setup)
