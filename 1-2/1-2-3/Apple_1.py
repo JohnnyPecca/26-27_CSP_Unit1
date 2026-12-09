@@ -9,6 +9,9 @@ wn.setup(width=1.0, height=1.0)
 wn.addshape(apple_image) # Make the screen aware of the new file
 
 apple = trtl.Turtle()
+drawer = trtl.Turtle()
+ground_height = -200
+drawer.goto(0, 125)
 
 #-----functions-----
 # given a turtle, set that turtle to be shaped by the image file
@@ -16,11 +19,19 @@ def draw_apple(active_apple):
   active_apple.shape(apple_image)
   wn.update()
 
-def drop_apple(active_apple)
-  active_apple.goto()
+def drop_apple():
+  apple.goto(apple.xcor(), ground_height)
 
+def draw_letter():
+    drawer.color("white")
+    drawer.write("A", font=("Arial", 74, "bold"))
 
 #-----function calls-----
 draw_apple(apple)
 wn.bgpic("background.gif")
+wn.onkeypress(drop_apple, "a")
+wn.onkeypress(draw_letter, "A")
+
+wn.listen()
+
 wn.mainloop()
