@@ -36,7 +36,7 @@ def reset_apple(active_apple):
         # Move to a new random location
         active_apple.goto(rand.randint(-265, 300), rand.randint(50,170))
         # Change the letter
-        current_letter = letter_list.pop()
+        current_letter = rand.choice(letter_list)
         # Draw the new apple and letter
         draw_apple(active_apple, current_letter)
 
@@ -64,14 +64,140 @@ def draw_letter(current_letter):
     drawer.color("white")
     drawer.write(current_letter, font=("Arial", 74, "bold"))
 
+def type_a():
+    if current_letter == "A":
+        drop_apple()
 
+def type_b():
+    if current_letter == "B":
+        drop_apple()
+
+def type_c():
+    if current_letter == "C":
+        drop_apple()
+
+def type_d():
+    if current_letter == "D":
+        drop_apple()
+
+def type_e():
+    if current_letter == "E":
+        drop_apple()
+
+def type_f():
+    if current_letter == "F":
+        drop_apple()
+
+def type_g():
+    if current_letter == "G":
+        drop_apple()
+
+def type_h():
+    if current_letter == "H":
+        drop_apple()
+
+def type_i():
+    if current_letter == "I":
+        drop_apple()
+
+def type_j():
+    if current_letter == "J":
+        drop_apple()
+
+def type_k():
+    if current_letter == "K":
+        drop_apple()
+
+def type_l():
+    if current_letter == "L":
+        drop_apple()
+
+def type_m():
+    if current_letter == "M":
+        drop_apple()
+
+def type_n():
+    if current_letter == "N":
+        drop_apple()
+
+def type_o():
+    if current_letter == "O":
+        drop_apple()
+
+def type_p():
+    if current_letter == "P":
+        drop_apple()
+
+def type_q():
+    if current_letter == "Q":
+        drop_apple()
+
+def type_r():
+    if current_letter == "R":
+        drop_apple()
+
+def type_s():
+    if current_letter == "S":
+        drop_apple()
+
+def type_t():
+    if current_letter == "T":
+        drop_apple()
+
+def type_u():
+    if current_letter == "U":
+        drop_apple()
+
+def type_v():
+    if current_letter == "V":
+        drop_apple()
+
+def type_w():
+    if current_letter == "W":
+        drop_apple()
+
+def type_x():
+    if current_letter == "X":
+        drop_apple()
+
+def type_y():
+    if current_letter == "Y":
+        drop_apple()
+
+def type_z():
+    if current_letter == "Z":
+        drop_apple()
 #-----function calls-----
 draw_apple(apple, current_letter)
 
 # Method for keybinding a
-wn.onkeypress(drop_apple, "a")
-
-# Watches for event to respond to
+wn.onkeypress(type_a, "A")
+wn.onkeypress(type_b, "B")
+wn.onkeypress(type_c, "C")
+wn.onkeypress(type_d, "D")
+wn.onkeypress(type_e, "E")
+wn.onkeypress(type_f, "F")
+wn.onkeypress(type_g, "G")
+wn.onkeypress(type_h, "H")
+wn.onkeypress(type_i, "I")
+wn.onkeypress(type_j, "J")
+wn.onkeypress(type_k, "K")
+wn.onkeypress(type_l, "L")
+wn.onkeypress(type_m, "M")
+wn.onkeypress(type_n, "N")
+wn.onkeypress(type_o, "O")
+wn.onkeypress(type_p, "P")
+wn.onkeypress(type_q, "Q")
+wn.onkeypress(type_r, "R")
+wn.onkeypress(type_s, "S")
+wn.onkeypress(type_t, "T")
+wn.onkeypress(type_u, "U")
+wn.onkeypress(type_v, "V")
+wn.onkeypress(type_w, "W")
+wn.onkeypress(type_x, "X")
+wn.onkeypress(type_y, "Y")
+wn.onkeypress(type_z, "Z")
+#Watches for event to respond to
 wn.listen()
 
 
