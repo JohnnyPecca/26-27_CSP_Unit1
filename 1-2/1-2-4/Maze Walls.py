@@ -24,7 +24,7 @@ for steps in range(num_walls):
 
     if steps > 4:
         # Randomize start of the door
-        door_start = rand.randint(0,wall_length - (increment *2))
+        door_start = rand.randint(0,wall_length - (increment * 2))
         painter.forward(door_start)
         draw_door()
 
