@@ -69,7 +69,7 @@ for steps in range(num_walls):
     else:
         maze_drawer.forward(wall_length)
 
-    # Turn maze_drawer left for next wall
+    # Turn painter left for next wall
     maze_drawer.left(90)
 
 maze_drawer.hideturtle()
