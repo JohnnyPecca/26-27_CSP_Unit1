@@ -5,6 +5,7 @@ import random as rand
 painter = trtl.Turtle()
 painter.left(90)
 painter.pensize(5)
+painter.speed(0)
 
 # Defaults
 num_walls = 25
@@ -42,31 +43,19 @@ for steps in range(num_walls):
 
         # If the door is first
         if door_start < barrier_start:
-            # draw to the start of door
-            painter.forward(door_start)
-
             # Draw the door
             draw_door(door_start)
 
-            # Barrier Start Past the door
-            painter.forward(barrier_start - door_start - (increment * 2))
-
             # Draw the Barrier
-            draw_barrier(barrier_start)
+            draw_barrier(barrier_start - door_start - (increment * 2))
 
             # Draw the rest of the wall
             painter.forward(wall_length - barrier_start)
 
         # Barrier comes first
         else:
-            # Draw to the start of the barrier
-            painter.forward(barrier_start)
-
             # Draw the barrier
             draw_barrier(barrier_start)
-
-            # Draw to door start
-            painter.forward(door_start - barrier_start)
 
             # Draw the door
             draw_door(door_start - barrier_start)
