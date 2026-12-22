@@ -12,7 +12,7 @@ spot_shape = "circle"
 score = 0
 font_setup = ("Arial",20, "normal")
 timer = 5
-counter_interval = 1000   #1000 represents 1 second
+counter_interval = 1000
 timer_up = False
 
 leaderboard_file_name = "a122_leaderboard.txt"

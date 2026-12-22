@@ -7,10 +7,21 @@ painter.left(90)
 painter.pensize(5)
 painter.speed(0)
 
+maze_runner = trtl.Turtle()
+maze_runner.penup()
+
 # Defaults
 num_walls = 25
 wall_length = 15
 increment = 15
+font_setup = ("Arial",20, "normal")
+timer = 15
+counter_interval = 1000
+timer_up = False
+counter =  trtl.Turtle()
+counter.penup()
+counter.hideturtle()
+counter.goto(-200, 200)
 
 # Functions
 def draw_door(distance):
@@ -19,12 +30,40 @@ def draw_door(distance):
     painter.forward(increment * 2)
     painter.pendown()
 
+def countdown():
+  global timer, timer_up
+  counter.clear()
+  if timer <= 0:
+    counter.write("Time's Up", font=font_setup)
+    timer_up = True
+    maze_runner.hideturtle()
+  else:
+    counter.write("Timer: " + str(timer), font=font_setup)
+    timer -= 1
+    counter.getscreen().ontimer(countdown, counter_interval)
+
 def draw_barrier(distance):
     painter.forward(distance)
     painter.left(90)
     painter.forward(increment * 2)
     painter.backward(increment * 2)
     painter.right(90)
+
+def move_runner():
+    maze_runner.forward()
+
+def up():
+    maze_runner.setheading(90)
+    maze_runner.forward(10)
+def down():
+    maze_runner.setheading(270)
+    maze_runner.forward(10)
+def left():
+    maze_runner.setheading(180)
+    maze_runner.forward(10)
+def right():
+    maze_runner.setheading(0)
+    maze_runner.forward(10)
 
 for steps in range(num_walls):
     # increment wall-length
@@ -72,6 +111,14 @@ for steps in range(num_walls):
 painter.hideturtle()
 
 wn = trtl.Screen()
+
+wn.onkeypress(up, "w")
+wn.onkeypress(down, "s")
+wn.onkeypress(left, "a")
+wn.onkeypress(right, "d")
+
+wn.listen()
+wn.ontimer(countdown, counter_interval)
 wn.mainloop()
 
 
